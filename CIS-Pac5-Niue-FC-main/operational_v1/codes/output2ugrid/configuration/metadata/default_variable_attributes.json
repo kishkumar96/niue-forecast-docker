@@ -1,0 +1,353 @@
+{
+    "Ef": {
+        "standard_name": "sea_surface_wave_variance_spectral_density",
+        "long_name": "Variance Spectral Density Spectra (Frequency Spectrum)",
+        "units": "Square metre seconds",
+        "_FillValue": -999
+    },
+    "Espec": {
+        "standard_name": "sea_surface_wave_directional_variance_spectral_density",
+        "long_name": "Directional Variance Density Spectra (Energy Spectrum)",
+        "units": "Square metre seconds per degrees",
+        "_FillValue": -999
+    },
+    "hs": {
+        "standard_name": "sea_surface_swell_wave_significant_height",
+        "long_name": "Spectral Significant Wave Height (Hm0)",
+        "units": "Metres",
+        "_FillValue": -999
+    },
+    "tm01": {
+        "standard_name": "sea_surface_swell_wave_mean_period_from_variance_spectral_density_first_frequency_moment",
+        "long_name": "Spectral moments (0, 1) wave period (Tm01)",
+        "units": "Seconds",
+        "_FillValue": -999
+    },
+    "tm02": {
+        "standard_name": "sea_surface_wave_mean_period_from_variance_spectral_density_second_frequency_moment",
+        "long_name": "Spectral moments (0, 2) wave period (Tm02)",
+        "units": "Seconds",
+        "_FillValue": -999
+    },
+    "tm10": {
+        "standard_name": "sea_surface_wave_mean_period_from_variance_spectral_density_inverse_frequency_moment",
+        "long_name": "Spectral moments (-1, 0) wave period (Tm-10)",
+        "units": "Seconds",
+        "_FillValue": -999
+    },
+    "tpeak": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum",
+        "long_name": "Wave Period estimated at spectral Peak (Tp)",
+        "units": "Seconds",
+        "_FillValue": -999
+    },
+	"ww_period": {
+        "standard_name": "sea_surface_wind_wave_period",
+        "long_name": "Average absolute wind wave period",
+        "units": "Seconds",
+        "_FillValue": -999
+    },
+    "dirm": {
+        "standard_name": "sea_surface_wave_from_direction",
+        "long_name": "Mean Wave Direction",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "The direction is measured positive clockwise from due North (Nautical convention, North=0, East=90)"
+    },
+    "dirp": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum",
+        "long_name": "Wave Principal Direction at spectral peak",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "The direction is measured positive clockwise from due North (Nautical convention, North=0, East=90)"
+    },
+    "dspr": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum",
+        "long_name": "Waves Directional Spread",
+        "units": "Degrees",
+        "_FillValue": -999
+    },
+    "fspr": {
+        "standard_name": "sea_surface_wave_variance_spectral_density_normalized_width",
+        "long_name": "Normalized width of the Variance Spectral Density ",
+        "units": "unitless",
+        "_FillValue": -999
+    },
+    "hs_sw": {
+        "standard_name": "sea_surface_swell_wave_significant_height",
+        "long_name": "Significant Wave Height estimated from the swell frequency range (freqs<0.1Hz) of the Variance Density Spectrum",
+        "units": "Metres",
+        "_FillValue": -999
+    },
+    "hs_p1": {
+        "standard_name": "sea_surface_wave_significant_height_hp_partition_1",
+        "long_name": "Spectral Significant Wave Height (Hm0) associated with the 1st partition",
+        "units": "Metres",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "hs_p2": {
+        "standard_name": "sea_surface_wave_significant_height_hp_partition_2",
+        "long_name": "Spectral Significant Wave Height (Hm0) associated with the 2nd partition",
+        "units": "Metres",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "hs_p3": {
+        "standard_name": "sea_surface_wave_significant_height_hp_partition_3",
+        "long_name": "Spectral Significant Wave Height (Hm0) associated with the 3rd partition",
+        "units": "Metres",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "hs_p4": {
+        "standard_name": "sea_surface_wave_significant_height_hp_partition_4",
+        "long_name": "Spectral Significant Wave Height (Hm0) associated with the 4th partition",
+        "units": "Metres",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "hs_p5": {
+        "standard_name": "sea_surface_wave_significant_height_hp_partition_5",
+        "long_name": "Spectral Significant Wave Height (Hm0) associated with the 5th partition",
+        "units": "Metres",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "hs_p6": {
+        "standard_name": "sea_surface_wave_significant_height_hp_partition_6",
+        "long_name": "Spectral Significant Wave Height (Hm0) associated with the 6th partition",
+        "units": "Metres",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "tp_p1": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum_hp_partition_1",
+        "long_name": "Peak Wave Period estimated from the Variance Density Spectrum associated with the 1st partition",
+        "units": "Seconds",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "tp_p2": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum_hp_partition_2",
+        "long_name": "Peak Wave Period estimated from the Variance Density Spectrum associated with the 2nd partition",
+        "units": "Seconds",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "tp_p3": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum_hp_partition_3",
+        "long_name": "Peak Wave Period estimated from the Variance Density Spectrum associated with the 3rd partition",
+        "units": "Seconds",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "tp_p4": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum_hp_partition_4",
+        "long_name": "Peak Wave Period estimated from the Variance Density Spectrum associated with the 4th partition",
+        "units": "Seconds",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "tp_p5": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum_hp_partition_5",
+        "long_name": "Peak Wave Period estimated from the Variance Density Spectrum associated with the 5th partition",
+        "units": "Seconds",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "tp_p6": {
+        "standard_name": "sea_surface_wave_period_at_variance_spectral_density_maximum_hp_partition_6",
+        "long_name": "Peak Wave Period estimated from the Variance Density Spectrum associated with the 6th partition",
+        "units": "Seconds",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dirp_p1": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum_hp_partition_1",
+        "long_name": "Peak Direction of propagation associated with the 1st partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dirp_p2": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum_hp_partition_2",
+        "long_name": "Peak Direction of propagation associated with the 2nd partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dirp_p3": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum_hp_partition_3",
+        "long_name": "Peak Direction of propagation associated with the 3rd partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dirp_p4": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum_hp_partition_4",
+        "long_name": "Peak Direction of propagation associated with the 4th partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dirp_p5": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum_hp_partition_5",
+        "long_name": "Peak Direction of propagation associated with the 5th partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dirp_p6": {
+        "standard_name": "sea_surface_wave_from_direction_at_variance_spectral_density_maximum_hp_partition_6",
+        "long_name": "Peak Direction of propagation associated with the 6th partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dspr_p1": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum_hp_partition_1",
+        "long_name": "Directional Spread associated with the 1st partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dspr_p2": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum_hp_partition_2",
+        "long_name": "Directional Spread associated with the 2nd partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dspr_p3": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum_hp_partition_3",
+        "long_name": "Directional Spread associated with the 3rd partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dspr_p4": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum_hp_partition_4",
+        "long_name": "Directional Spread associated with the 4th partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dspr_p5": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum_hp_partition_5",
+        "long_name": "Directional Spread associated with the 5th partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "dspr_p6": {
+        "standard_name": "sea_surface_wave_directional_spread_at_variance_spectral_density_maximum_hp_partition_6",
+        "long_name": "Directional Spread associated with the 6th partition",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment": "(Hanson and Phillips, 2001), first partition assigned to the wind-sea component, the remaining partitions are assigned as swell components in order of decreasing wave height"
+    },
+    "transp_x": {
+        "standard_name": "x_axis_ocean_wave_energy_transport_across_unit_distance",
+        "long_name": "Energy Transport along the x-axis",
+        "units": "Watts per metre",
+        "_FillValue": -999,
+        "comment": "The x-axis is defined following the dataset coordinate system. See the TRANSP variable in the SWAN manual."
+    },
+    "transp_y": {
+        "standard_name": "y_axis_ocean_wave_energy_transport_across_unit_distance",
+        "long_name": "Energy Transport along the y-axis",
+        "units": "Watts per metre",
+        "_FillValue": -999,
+        "comment": "The y-axis is defined following the dataset coordinate system. See the TRANSP variable in the SWAN manual."
+    },
+    "wavelength": {
+        "standard_name": "sea_surface_wave_mean_wavelength_from_variance_spectral_density_inverse_wavenumber_moment",
+        "long_name": "Average Wavelength",
+        "units": "Metres",
+        "_FillValue": -999
+    },
+    "u10": {
+        "standard_name": "eastward_wind",
+        "long_name": "Average Eastward Wind Component",
+        "units": "Metres per second",
+        "_FillValue": -999
+    },
+    "v10": {
+        "standard_name": "northward_wind",
+        "long_name": "Average Northward Wind Component",
+        "units": "Metres per second",
+        "_FillValue": -999
+    },
+    "cdir": {
+        "standard_name": "sea_water_velocity_from_direction",
+        "long_name": "Ocean Current Direction",
+        "units": "Degrees",
+        "_FillValue": -999,
+        "comment" : "The direction is measured positive clockwise from due North"
+    },
+    "cspd": {
+        "standard_name": "sea_water_speed",
+        "long_name": "Horizontal Ocean Current Speed",
+        "units": "Metres per second",
+        "_FillValue": -999
+    },
+     "wdir": {
+         "standard_name": "wind_from_direction",
+         "long_name": "Direction from which the wind is blowing",
+         "units": "Degrees",
+         "_FillValue": -999,
+         "comment" : "The direction is measured positive clockwise from due North"
+     },
+     "wspd": {
+         "standard_name": "wind_speed",
+         "long_name": "Magnitude of the wind vector",
+         "units": "Metres per second",
+         "_FillValue": -999
+     },
+    "mesh_node_lat": {
+        "standard_name": "latitude",
+        "long_name": "Latitude of 2D mesh nodes",
+        "units": "degrees_north",
+        "valid_min": -90.0,
+        "valid_max": 90.0
+    },
+    "mesh_node_lon": {
+        "standard_name": "longitude",
+        "long_name": "Longitude of 2D mesh nodes",
+        "units": "degrees_east",
+        "valid_min": -180.0,
+        "valid_max": 180.0
+    },
+     "depth": {
+         "standard_name": "depth",
+         "long_name": "Depth",
+         "units": "Metres"
+     },
+    "disp_z": {
+        "standard_name": "platform_heave_up",
+        "long_name": "Buoy vertical motion due to Ocean Waves",
+        "units": "Metres",
+        "_FillValue": -999
+    },
+    "disp_x": {
+        "standard_name": "eastward_platform_displacement",
+        "long_name": "Buoy eastward motion due to Ocean Waves",
+        "units": "Metres",
+        "_FillValue": -999
+    },
+    "disp_y": {
+        "standard_name": "northward_platform_displacement",
+        "long_name": "Buoy vertical motion due to Ocean Waves",
+        "units": "Metres",
+        "_FillValue": -999
+    },
+    "mesh": {
+        "cf_role": "mesh_topology",
+        "topology_dimension": 2,
+        "node_coordinates": "mesh_node_lon mesh_node_lat",
+        "face_node_connectivity": "mesh_face_node",
+        "face_dimension": "mesh_num_faces"
+    }
+   
+}

@@ -1,0 +1,73 @@
+{
+    "time_model": {
+        "standard_name": "time",
+        "long_name": "Model time",
+        "axis": "T"
+    },
+    "time_measurement": {
+        "standard_name": "time",
+        "long_name": "Time of measurement",
+        "axis": "T"
+    },
+    "time_gps": {
+        "standard_name": "time",
+        "long_name": "Time at which the GPS position was transmitted",
+        "axis": "T"
+    },
+    "time_burst": {
+        "standard_name": "time_elapsed_since_first_sample",
+        "long_name": "Time elapsed since the acquisition of the first sample",
+        "units" : "Seconds",
+        "valid_min" : 0,
+        "valid_max" : 7200
+    },
+    "latitude": {
+        "standard_name": "latitude",
+        "long_name": "Latitude",
+        "units": "degrees_north",
+        "valid_min": -90.0,
+        "valid_max": 90.0,
+        "axis" : "Y",
+        "reference": "WGS84",
+        "coordinate_reference_frame": "urn:ogc:def:crs:EPSG::4326"
+    },
+    "longitude": {
+        "standard_name": "longitude",
+        "long_name": "Longitude",
+        "units": "degrees_east",
+        "valid_min": -180.0,
+        "valid_max": 180.0,
+        "axis" : "X",
+        "reference": "WGS84",
+        "coordinate_reference_frame": "urn:ogc:def:crs:EPSG::4326"
+    },
+    "frequency": {
+        "standard_name": "wave_frequency",
+        "long_name": "Frequency bins at which the variance spectral density is defined",
+        "units" : "Hertz",
+        "valid_min" : 0,
+        "valid_max" : 5
+    },
+    "bin_height": {
+        "standard_name": "height_of_adcp_bin_relative_to_bed_surface_in_water_body",
+        "long_name": "Vertical distance of an ADCP bin depth above the bed surface of a water body",
+        "units" : "Metres",
+        "axis": "Z",
+        "valid_min" : 0,
+        "valid_max" : 12000,
+        "positive" : "up",
+        "comment": "Height of the measurement bin, the height of the ADCP above the seafloor serves as the 0 [m] datum"
+    },
+    "theta": {
+        "standard_name": "sea_surface_wave_from_direction",
+        "long_name": "Directional bins at which the directional variance spectral density is defined",
+        "units" : "Degrees",
+        "valid_min" : 0,
+        "valid_max" : 360,
+        "positive" : "Clockwise from due North (North=0, East=90)",
+        "comment": "Height of the measurement bin, the height of the ADCP above the seafloor serves as the 0 [m] datum"
+     }
+    
+   
+    
+}
