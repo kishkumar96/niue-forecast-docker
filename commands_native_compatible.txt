@@ -1,0 +1,17 @@
+# Commands for both Docker and Native Python compatibility
+
+# Option A: Run Docker as current user (recommended)
+docker run --user $(id -u):$(id -g) -v /media:/media -ti --rm niueforecast-latest python main_run_operational.py
+
+# Option B: Run Docker with volume mounted to specific output location
+docker run -v /media:/media -v /media/judith/10TB1/niuetest/niue-forecast-docker/CIS-Pac5-Niue-FC-main/operational_v1/tmp:/NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/tmp:Z -ti --rm niueforecast-latest python main_run_operational.py
+
+# Option C: Fix permissions after Docker run
+sudo chown -R judith:judith /media/judith/10TB1/niuetest/niue-forecast-docker/CIS-Pac5-Niue-FC-main/operational_v1/tmp
+
+# For native Python (after fixing permissions):
+cd /media/judith/10TB1/niuetest/niue-forecast-docker/CIS-Pac5-Niue-FC-main/operational_v1/codes
+python main_run_operational.py
+
+# Create a local tmp directory if needed
+mkdir -p /media/judith/10TB1/niuetest/niue-forecast-docker/CIS-Pac5-Niue-FC-main/operational_v1/tmp

@@ -1,20 +1,45 @@
-sudo docker run -ti --rm dockermpi /bin/bash
+# Niue Forecast Docker Commands
 
+# Build the Docker image
+sudo docker build -t niueforecast-latest .
 
-docker run -v /home/anuj/Desktop/partner:/anuj -ti --rm  dockermpi /bin/bash /anuj/test.sh
+# Run complete forecast system with persistent output
+# PORTABLE VERSION: Mount current directory instead of hardcoded /media
+sudo docker run -v $(pwd):/workspace -w /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/codes \
+  --name niue-forecast-run niueforecast-latest python main_run_operational.py
 
+# ORIGINAL (requires /media directory on host)
+# sudo docker run -v /media:/media -ti --name niue-forecast-run niueforecast-latest python main_run_operational.py
 
-docker run -v /media/judith/10TB/QuickSurge/Runs/Harold2020_SATO/ramp:/harold -v /media/judith/10TB/ADCIRC55/adcirc_v55.01SH:/model -ti dockermpi /bin/bash
+# Copy output files from container to host after run
+sudo docker cp niue-forecast-run:/NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/tmp/ ./output/
 
+# Clean up container after copying output
+sudo docker rm niue-forecast-run
 
+# Alternative: Run with mounted output directory for immediate access
+sudo docker run -v $(pwd)/input:/input -v $(pwd)/output:/NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/tmp \
+  --rm niueforecast-latest python main_run_operational.py
 
-docker run -v /media:/media -ti --rm mpi /bin/bash 
+# Run with interactive shell for debugging
+sudo docker run -v $(pwd):/workspace -ti --rm niueforecast-latest /bin/bash
 
-Id is 364070257
-pass is TuvMet@2023
+# Run specific steps individually
+sudo docker run -v /media:/media -ti --rm niueforecast-latest python step1_download_NCEP.py
+sudo docker run -v /media:/media -ti --rm niueforecast-latest python step3_gen_tide_TPOX9_last_TMD.py
+sudo docker run -v /media:/media -ti --rm niueforecast-latest python step7_run_SWAN.py
 
+# Run in background (detached mode)
+sudo docker run -d -v /media:/media --name niue-forecast niueforecast-latest python main_run_operational.py
 
-sudo docker run -v /model:/home/anuj/Desktop/partner/docker-mpi/adcirc_v55.01SH -v /output:/home/anuj/Desktop/partner/docker-mpi/Lola2023_VU2/ramp -ti --rm mpi /bin/bash -c "echo 'Hello world'; echo 'hello 2';"
+# Check logs of running container
+sudo docker logs niue-forecast
+
+# Stop background container
+sudo docker stop niue-forecast
+
+# Access running container
+sudo docker exec -it niue-forecast /bin/bash
 
 
 

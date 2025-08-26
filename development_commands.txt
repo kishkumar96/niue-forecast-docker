@@ -1,0 +1,69 @@
+# Development Commands for Niue Forecast System
+
+## Build Development Image
+sudo docker build -f Dockerfile.dev -t niueforecast-dev .
+
+## Development with Live Code Editing
+# This mounts the current directory so changes reflect immediately in container
+sudo docker run \
+  -v $(pwd)/CIS-Pac5-Niue-FC-main:/NiueForecast/CIS-Pac5-Niue-FC-main \
+  -v /media:/media \
+  -ti --rm \
+  niueforecast-dev
+
+## Alternative: Full workspace mount
+sudo docker run \
+  -v $(pwd):/workspace \
+  -v /media:/media \
+  -ti --rm \
+  niueforecast-dev
+
+## Inside Container Development Commands
+
+# Navigate to code directory
+cd /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/codes
+
+# Test individual steps
+python step1_download_NCEP.py
+python step7_run_SWAN.py
+python step8_bis_postprocess_output.py
+
+# Run full system
+python main_run_operational.py
+
+# Validate system setup
+python dry_run_test.py
+
+## Quick Testing Commands
+
+# Test SWAN specifically
+cd /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/extras/niue/swan
+../../../models/SWAN/swan.exe
+
+# Check output files
+ls -la /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/tmp/
+
+# Monitor logs in real-time
+tail -f /path/to/logfile
+
+## Debugging Commands
+
+# Check all required files exist
+python dry_run_test.py
+
+# Verify data downloads
+ls -la /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/tmp/h_*.nc
+
+# Test post-processing separately
+cd /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/codes
+python step8_bis_postprocess_output.py
+
+## Production Build from Development
+# After testing changes, rebuild production image
+sudo docker build -t niueforecast-latest .
+
+## File Editing Workflow
+# 1. Edit files on host using your preferred editor (VS Code, vim, etc.)
+# 2. Files automatically sync to container via volume mount
+# 3. Test immediately in container without rebuild
+# 4. When satisfied, rebuild production image for deployment

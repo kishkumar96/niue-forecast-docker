@@ -1,0 +1,49 @@
+# Dockerfile for native Python compatibility
+FROM ubuntu:22.04
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    python3-venv \
+    wget \
+    curl \
+    git \
+    openjdk-17-jre-headless \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory
+WORKDIR /NiueForecast
+
+# Copy requirements first to leverage Docker cache
+COPY pip_requirements.txt .
+
+# Create virtual environment and install Python packages
+RUN python3 -m venv venv && \
+    . venv/bin/activate && \
+    pip install --upgrade pip && \
+    pip install -r pip_requirements.txt
+
+# Copy the entire project
+COPY CIS-Pac5-Niue-FC-main/ ./CIS-Pac5-Niue-FC-main/
+
+# Create a user that matches host user (can be overridden at runtime)
+ARG UID=1000
+ARG GID=1000
+RUN groupadd -g $GID forecast && \
+    useradd -u $UID -g $GID -m -s /bin/bash forecast
+
+# Change ownership of the project to the forecast user
+RUN chown -R forecast:forecast /NiueForecast
+
+# Switch to the forecast user
+USER forecast
+
+# Set environment variables
+ENV PATH="/NiueForecast/venv/bin:$PATH"
+ENV PYTHONPATH="/NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/codes"
+
+WORKDIR /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/codes
+
+# Default command
+CMD ["python", "main_run_operational.py"]

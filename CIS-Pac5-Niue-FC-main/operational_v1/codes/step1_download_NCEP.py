@@ -8,8 +8,12 @@ from datetime import timedelta
 def convert_grib_2_nc(grb_fl_name,nc_fl_name):
 # function to convert grib2 files to netCDF, it uses the java script "toolsUI-5.4.1.jar" that needs to be placed in the same folder where this script is being called    
     # subprocess.call(["C:\Program Files (x86)\Common Files\Oracle\Java\javapath\java.exe", "-Xmx512m", "-cp", "toolsUI-5.4.1.jar", "ucar.nc2.dataset.NetcdfDataset", "-in", grb_fl_name, "-out", nc_fl_name], shell=True,)
+    import os
+    # Get the directory where this script is located, then construct path to JAR
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    jar_path = os.path.join(script_dir, "toolsUI-5.4.1.jar")
     subprocess.call(["/usr/bin/java", "-Xmx512m",
-                     "-cp", "/NiueForecast/operational_v1/codes/toolsUI-5.4.1.jar", "ucar.nc2.dataset.NetcdfDataset", "-in", grb_fl_name, "-out", nc_fl_name], shell=False)
+                     "-cp", jar_path, "ucar.nc2.dataset.NetcdfDataset", "-in", grb_fl_name, "-out", nc_fl_name], shell=False)
     
     return()
 

@@ -24,8 +24,9 @@ class FormattedDataset:
         # Placeholders
         self.keys = None                # created in rename_variables_to_mapping()
         
-        # Load the metadata
-        root = os.path.join(os.path.abspath('.'), 'operational_v1', 'codes', 'output2ugrid', 'configuration', 'metadata')
+        # Load the metadata - use the script directory as reference
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+        root = os.path.join(script_dir, '..', 'configuration', 'metadata')
         self.varAttributes = load_json(os.path.join(root, 'default_variable_attributes.json'))
         self.coordAttributes = load_json(os.path.join(root, 'default_coordinate_attributes.json'))
         self.globAttributes = globAttrs

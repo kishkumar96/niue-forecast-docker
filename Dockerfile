@@ -10,13 +10,13 @@ RUN apt-get -y install default-jre
 
 RUN mkdir -p /NiueForecast
 COPY ./ /NiueForecast/
-WORKDIR /NiueForecast
+WORKDIR /NiueForecast/CIS-Pac5-Niue-FC-main/operational_v1/codes
 
 # Create Python venv and install dependencies via pip
 RUN python3 -m venv /opt/venv && \
     /opt/venv/bin/python -m ensurepip --upgrade && \
     /opt/venv/bin/pip install --upgrade pip && \
-    /opt/venv/bin/pip install -r pip_requirements.txt
+    /opt/venv/bin/pip install -r /NiueForecast/pip_requirements.txt
 
 ENV PATH="/opt/venv/bin:$PATH"
 
